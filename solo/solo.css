@@ -1,0 +1,108 @@
+/* Marakit Solo (marakit.com/solo). Dipakai di atas css/styles.css; tidak mengubah halaman lain.
+   Dirancang untuk layar 360 px dulu. Inter minimal 16 px. */
+
+.solo { font-size: 16px; }
+.solo p { font-size: 16px; }
+@media (min-width: 768px) { .solo p { font-size: 17px; } }
+
+/* Tombol: mint hanya di atas plum, Mint Deep di atas latar terang */
+.btn--mint { background: var(--mint); color: var(--plum); }
+.btn--mint:hover { background: #A3E5D2; }
+.btn--deep { background: var(--mint-deep); color: var(--white); }
+.btn--deep:hover { background: #18624F; }
+.solo :focus-visible { outline: 2px solid var(--mint-deep); outline-offset: 3px; }
+.solo-hero :focus-visible, .solo-top :focus-visible, .solo-footer :focus-visible { outline-color: var(--mint); }
+
+/* Header tipis */
+.solo-top { background: var(--plum); border-bottom: 1px solid var(--on-plum-line); }
+.solo-top__inner { display: flex; align-items: center; min-height: 60px; }
+
+/* 1. Hero dan 9. Penutup: latar plum */
+.solo-hero { background: var(--plum); color: var(--on-plum); padding: 40px 0 64px; }
+.solo-hero h1, .solo-hero h2 { color: var(--white); }
+.solo-hero h1 { max-width: 16ch; }
+.solo-hero__grid { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 960px) { .solo-hero { padding: 80px 0 96px; } .solo-hero__grid { grid-template-columns: 1.2fr 1fr; gap: 64px; } }
+.solo-label { display: inline-block; margin-bottom: 16px; padding: 6px 14px; border-radius: 999px; background: var(--plum-soft); color: var(--mint); font: 600 13px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
+.solo-lead { color: var(--on-plum-muted); font-size: 17px; margin-bottom: 28px; }
+@media (min-width: 768px) { .solo-lead { font-size: 19px; } }
+.solo-hero .btn { width: 100%; }
+@media (min-width: 480px) { .solo-hero .btn { width: auto; } }
+.solo-small { margin: 12px 0 0; color: var(--on-plum-muted); }
+
+/* Ilustrasi 7 langkah (bukan mockup produk) */
+.solo-steps { background: var(--plum-soft); border-radius: var(--radius-card); padding: 24px; }
+.solo-steps__title { margin: 0 0 12px; color: var(--mint); font: 700 13px/1.3 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
+.solo-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.solo-steps li { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--on-plum-line); color: var(--white); font: 600 16px/1.3 var(--head); }
+.solo-steps li:last-child { border-bottom: 0; }
+.solo-steps li span { flex-shrink: 0; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; background: var(--plum); color: var(--mint); font: 800 14px/1 var(--head); }
+@media (min-width: 768px) { .solo-steps { padding: 32px; } }
+
+/* Bagian berselang-seling: putih dan lilac */
+.solo-section { padding: var(--section-y) 0; }
+.solo-section--white { background: var(--bg); }
+.solo-section--lilac { background: var(--lilac); }
+.solo-section h2 { margin-bottom: 16px; }
+.solo-text { color: var(--body); max-width: 60ch; }
+
+/* 2. Status pre-order: latar Mint Wash */
+.solo-status { background: var(--mint-wash); border-radius: var(--radius-card); padding: 24px; }
+@media (min-width: 768px) { .solo-status { padding: 32px; } }
+.solo-status p { margin-bottom: 12px; }
+.solo-status__reached { color: var(--mint-deep); font: 800 20px/1.3 var(--head); }
+.solo-status__closed { color: var(--plum); font: 800 20px/1.3 var(--head); }
+.solo-status__count { color: var(--plum); font-size: 18px; }
+.solo-status__count strong { font-family: var(--head); font-weight: 800; }
+.solo-progress { height: 10px; margin: 4px 0 16px; border-radius: 999px; background: var(--white); overflow: hidden; }
+.solo-progress span { display: block; height: 100%; width: 0; background: var(--mint-deep); border-radius: 999px; transition: width .6s var(--ease); }
+.solo-countdown { color: var(--plum); font-variant-numeric: tabular-nums; }
+.solo-countdown span { font-family: var(--head); font-weight: 700; }
+.solo-status__explain { color: var(--body); }
+.solo-rules { margin-top: 16px; border-top: 1px solid rgba(31, 122, 99, 0.25); padding-top: 12px; }
+.solo-rules summary { cursor: pointer; color: var(--mint-deep); font-weight: 600; padding: 6px 0; min-height: 32px; }
+.solo-rules p, .solo-rules li { color: var(--body); }
+.solo-rules ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 8px; }
+
+/* 4. Isi produk */
+.solo-modules { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 640px) { .solo-modules { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+@media (min-width: 1024px) { .solo-modules { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+.solo-modules .card { padding: 20px 24px; }
+.solo-modules__num { display: block; margin-bottom: 8px; color: var(--mint-deep); font: 800 15px/1 var(--head); }
+.solo-modules h3 { font-size: 19px; margin-bottom: 4px; }
+.solo-modules p { margin: 0; color: var(--body); }
+.solo-format { margin-top: 24px; color: var(--plum); }
+
+/* 5. Cocok dan tidak cocok */
+.solo-fit { display: grid; gap: 16px; }
+@media (min-width: 768px) { .solo-fit { grid-template-columns: 1fr 1fr; gap: 24px; } }
+.solo-fit__title { font-size: 22px; margin-bottom: 12px; color: var(--mint-deep); }
+.solo-fit__col--no .solo-fit__title { color: var(--plum); }
+.solo-fit__col p { color: var(--body); margin: 0; }
+
+/* 6. Harga */
+.solo-price { border: 2px solid var(--plum); text-align: left; }
+.solo-price:hover { border-color: var(--plum); }
+.solo-price p { color: var(--body); margin-bottom: 24px; }
+
+/* 9. Penutup */
+.solo-close { padding: 72px 0; }
+.solo-close__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.solo-close h2 { max-width: 20ch; margin-bottom: 28px; }
+.solo-close__alt { margin: 20px 0 0; }
+.solo-close__alt a { color: var(--mint); text-underline-offset: 4px; }
+.solo-close__alt a:hover { color: var(--white); }
+
+/* Footer dan privasi */
+.solo-footer { padding: 40px 0; }
+.solo-privacy { margin-bottom: 24px; max-width: 70ch; }
+.solo-privacy h2 { color: var(--white); font-size: 18px; margin-bottom: 8px; }
+.solo-privacy p { color: var(--on-plum-muted); }
+.solo-privacy a { color: var(--mint); }
+.solo-footer .footer__legal { font-size: 16px; }
+
+/* Tombol melayang di HP */
+.solo-float { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: var(--white); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .3s var(--ease); }
+.solo-float.is-visible { transform: none; }
+@media (min-width: 768px) { .solo-float { display: none; } }

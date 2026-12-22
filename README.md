@@ -64,3 +64,16 @@ UTM dari URL halaman (misalnya `?utm_source=tiktok`) disimpan per sesi, dikirim 
 
 ## OG image
 `assets/og-worksheet.png` dibuat dari `tools/og-worksheet.html`. Edit templatenya lalu jalankan `node tools/render-og.mjs` (butuh Playwright).
+
+## Marakit Solo (marakit.com/solo)
+Halaman pre-order terpisah, tidak mengubah halaman Worksheet. File ada di `solo/`:
+- `solo/config.js`: satu-satunya file yang perlu diubah. Status (`buka`, `tercapai`, `tutup`), harga, jumlah pembeli, target, tanggal tutup (WIB, akhiran `+07:00`), tanggal kirim, link checkout, link checklist gratis, link formulir "Kabari saat rilis", data penjualan Marakit, kontak, dan ID analytics.
+- `solo/index.html`, `solo/solo.js`, `solo/solo.css`: halaman, logika, dan style tambahan (dipakai di atas `css/styles.css`).
+- Setelah tanggal tutup lewat, halaman otomatis memperlakukan status sebagai `tutup`.
+- Jumlah pembeli (`buyers`) diperbarui manual, minimal sekali sehari, sesuai jumlah pembayaran di Lynk.id.
+
+Sebelum tayang: jalankan `node tools/check-solo.mjs`. Perintah ini gagal selama masih ada nilai `TODO` di config. Supaya deploy Vercel ikut gagal kalau masih ada TODO, isi Build Command di Vercel dengan `node tools/check-solo.mjs` (catatan: ini juga menahan deploy halaman utama sampai config Solo lengkap).
+
+Event tracking: `page_view`, `view_price`, `click_preorder`, `click_checklist`, ditambah `click_release` saat status tutup. Parameter UTM dari URL ikut ke link checkout dan checklist.
+
+OG image: `assets/og-solo.png`, dibuat dari `tools/og-solo.html` dengan `node tools/render-og-solo.mjs`.
