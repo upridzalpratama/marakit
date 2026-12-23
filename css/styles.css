@@ -1,6 +1,9 @@
 /* Marakit: landing page AI Marketing Worksheet untuk UMKM. Palette plum, putih, mint. Mobile first: 390px, 768px, 1024px, 1280px.
    Style versi agensi yang lama ada di archive/agency/css/styles.css. */
 
+@font-face { font-family: "Plus Jakarta Sans"; src: url("/assets/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
 :root {
   --plum: #3A1F3D;        /* headline, section gelap, tombol utama */
   --plum-soft: #5A3360;   /* kartu di section gelap, hover */
@@ -91,10 +94,6 @@ h3 { font-weight: 600; font-size: 19px; line-height: 1.3; margin: 0 0 8px; }
 .card:hover { border-color: var(--line-hover); }
 @media (min-width: 768px) { .card { padding: 32px; } }
 
-/* ---------- Badge ---------- */
-.badge { display: inline-block; align-self: flex-start; background: var(--mint-wash); color: var(--mint-deep); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.5; margin-bottom: 16px; }
-.badge--soon { background: var(--lilac); color: var(--plum); }
-
 /* ---------- Tombol ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -113,11 +112,8 @@ h3 { font-weight: 600; font-size: 19px; line-height: 1.3; margin: 0 0 8px; }
 .btn--primary:hover { background: var(--plum-soft); }
 .btn--secondary { background: transparent; color: var(--plum); border-color: var(--line); }
 .btn--secondary:hover { border-color: var(--plum); }
-.btn--light { background: var(--white); color: var(--plum); }
-.btn--light:hover { background: var(--mint-wash); }
 .btn--sm { min-height: 40px; padding: 8px 16px; font-size: 15px; }
 .btn--block { width: 100%; }
-.btn__icon { flex-shrink: 0; }
 
 /* ---------- 1. Announcement bar ---------- */
 .announce { background: var(--plum); color: var(--on-plum); font-size: 13px; }
@@ -136,30 +132,6 @@ h3 { font-weight: 600; font-size: 19px; line-height: 1.3; margin: 0 0 8px; }
   border-bottom: 1px solid var(--line);
 }
 .nav__inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--nav-h); }
-.nav__links { list-style: none; margin: 0; padding: 0; }
-.nav__links a { text-decoration: none; color: var(--body); font-size: 15px; transition: color .2s ease; }
-.nav__links a:hover { color: var(--plum); }
-.nav__actions { display: flex; align-items: center; gap: 8px; }
-
-.nav__toggle { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 11px; background: transparent; border: 1px solid var(--line); border-radius: var(--radius-btn); cursor: pointer; }
-.nav__toggle span { display: block; height: 2px; background: var(--plum); border-radius: 2px; transition: transform .2s ease, opacity .2s ease; }
-.nav__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-/* Mobile: menu jadi panel di bawah navbar */
-.nav__menu { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 16px; }
-.nav__menu.is-open { display: block; }
-.nav__menu .nav__links a { display: block; padding: 12px 0; font-size: 16px; border-bottom: 1px solid var(--line); }
-.nav__menu .nav__links li:last-child a { border-bottom: 0; }
-@media (min-width: 900px) {
-  .nav__toggle { display: none; }
-  .nav__menu, .nav__menu.is-open { display: block; position: static; padding: 0; background: none; border: 0; }
-  .nav__menu .nav__links { display: flex; gap: 32px; }
-  .nav__menu .nav__links a { display: inline; padding: 0; font-size: 15px; border: 0; }
-  .nav__links a:hover { text-decoration: underline; text-decoration-color: var(--mint-deep); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-}
-
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; line-height: 1.1; margin: 0; }
 .brand__mark { width: 34px; height: 34px; flex-shrink: 0; }
 .brand__text { display: flex; flex-direction: column; gap: 4px; }
@@ -168,34 +140,14 @@ h3 { font-weight: 600; font-size: 19px; line-height: 1.3; margin: 0 0 8px; }
 
 /* ---------- 3. Hero ---------- */
 .hero { padding: 32px 0 var(--section-y); }
-.hero__grid { display: grid; gap: 48px; align-items: center; }
 .hero h1 { max-width: 18ch; }
 .lead { font-size: 17px; color: var(--body); margin-bottom: 24px; }
 .hero__actions { display: flex; flex-direction: column; gap: 12px; }
-.hero__points { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--body); }
-.hero__points li { display: inline-flex; align-items: center; gap: 8px; }
-.hero__points li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--mint-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
 @media (min-width: 768px) {
   .hero { padding-top: 72px; }
   .hero__actions { flex-direction: row; flex-wrap: wrap; }
   .lead { font-size: 19px; margin-bottom: 32px; }
 }
-@media (min-width: 1024px) { .hero__grid { grid-template-columns: 1.05fr 1fr; gap: 56px; } }
-
-/* Frame laptop untuk screenshot worksheet */
-.device { max-width: 680px; margin: 0 auto; padding: 0 5%; }
-.device__screen { position: relative; aspect-ratio: 7 / 4; border: 10px solid var(--plum); border-bottom-width: 14px; border-radius: 16px 16px 6px 6px; background: var(--white); overflow: hidden; }
-.device__screen img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-.device__base { height: 12px; margin: 0 -5.5%; background: var(--plum-soft); border-radius: 0 0 14px 14px; }
-.device__base::before { content: ""; display: block; width: 18%; height: 5px; margin: 0 auto; background: var(--plum); border-radius: 0 0 6px 6px; }
-/* Placeholder: grid ala spreadsheet, tampil selama screenshot belum ada */
-.device__placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background-color: var(--white);
-  background-image: repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 28px), repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 96px); }
-.device__placeholder span, .modal__placeholder span { display: inline-block; padding: 8px 14px; border: 1px dashed var(--plum-soft); border-radius: 8px; background: var(--lilac); color: var(--plum); font: 700 13px/1.3 var(--head); letter-spacing: 0.1em; text-align: center; }
-
-/* ---------- 4. Masalah ---------- */
-.problem__num { display: block; font-family: var(--head); font-weight: 800; font-size: 15px; color: var(--mint-deep); margin-bottom: 12px; }
-.problem h3 { margin: 0; }
 
 /* ---------- 5. Cara Kerja (plum) ---------- */
 .step__num { display: block; color: var(--mint); font-size: 30px; line-height: 1; margin-bottom: 16px; }
@@ -215,10 +167,6 @@ h3 { font-weight: 600; font-size: 19px; line-height: 1.3; margin: 0 0 8px; }
   .howto__text h3 { font-size: 26px; }
 }
 
-/* ---------- 7. Untuk Siapa ---------- */
-.path .caption { color: var(--mint-deep); }
-.path h3 { margin-bottom: 20px; }
-
 /* ---------- Daftar centang ---------- */
 .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .checklist li { position: relative; padding-left: 32px; }
@@ -230,16 +178,6 @@ h3 { font-weight: 600; font-size: 19px; line-height: 1.3; margin: 0 0 8px; }
 .checklist strong { font-weight: 600; }
 
 /* ---------- 8. Isi Produk ---------- */
-.tabs-grid { display: grid; gap: 12px; }
-@media (max-width: 599px) { .tab-card { padding: 18px 20px; } .tab-card h3 { margin-bottom: 4px; } }
-@media (min-width: 600px) { .tabs-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .tabs-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
-.tab-card { display: flex; flex-direction: column; align-items: flex-start; }
-.tab-card:hover { transform: translateY(-2px); }
-.tab-card h3 { font-size: 18px; }
-.tab-card p { color: var(--body); font-size: 15px; margin: 0; }
-.tab-card__count { font-size: 13px; font-weight: 600; color: var(--mint-deep); margin-bottom: 8px; }
-
 /* Preview tab worksheet (ala tab Google Sheets) */
 .tabview { margin-bottom: 48px; }
 .tabview__tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
@@ -254,22 +192,6 @@ h3 { font-weight: 600; font-size: 19px; line-height: 1.3; margin: 0 0 8px; }
 .tabview__shot img { width: 100%; height: auto; }
 .tabview__panel figcaption { margin-top: 12px; max-width: 68ch; font-size: 15px; color: var(--body); }
 .tabview__note { margin: 8px 0 0; font-size: 13px; color: var(--body); }
-
-/* ---------- 9. Harga ---------- */
-.price-card { display: grid; gap: 32px; max-width: 1000px; border: 2px solid var(--plum); }
-.price-card:hover { border-color: var(--plum-soft); }
-.price-card h3 { font-size: 22px; margin-bottom: 8px; }
-.price-card__main { display: flex; flex-direction: column; align-items: flex-start; }
-.price-card__price { margin: 0 0 8px; }
-.price-card__price .mono { font-size: 40px; line-height: 1.2; color: var(--plum); }
-.price-card__for { color: var(--body); margin-bottom: 24px; }
-.price-card__list { font-size: 15px; align-content: start; }
-@media (min-width: 900px) {
-  .price-card { grid-template-columns: 1fr 1.25fr; gap: 56px; padding: 40px; }
-  .price-card__main { padding-right: 56px; border-right: 1px solid var(--line); justify-content: center; }
-  .price-card__price .mono { font-size: 48px; }
-}
-.price-note { margin: 24px 0 0; font-size: 14px; color: var(--body); }
 
 /* ---------- 11. Testimoni (disembunyikan sampai ada yang asli) ---------- */
 .testimonial { margin: 0; display: flex; flex-direction: column; gap: 20px; }
@@ -286,34 +208,6 @@ h3 { font-weight: 600; font-size: 19px; line-height: 1.3; margin: 0 0 8px; }
 .faq details[open] summary::after { transform: rotate(0deg); }
 .faq details p { color: var(--body); padding-bottom: 22px; }
 @media (min-width: 768px) { .faq summary { font-size: 18px; } }
-
-/* ---------- 13. Segera Hadir: kartu redup ---------- */
-.product { display: flex; flex-direction: column; align-items: flex-start; }
-.product--soon { background: var(--bg); }
-.product--soon:hover { transform: translateY(-2px); }
-.product__name { font-size: 19px; opacity: .8; }
-.product__desc { color: var(--body); opacity: .8; flex: 1; margin-bottom: 24px; }
-
-/* Jenjang level produk */
-.levels { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-@media (min-width: 900px) { .levels { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
-.level { display: flex; flex-direction: column; align-items: flex-start; }
-.level__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-bottom: 16px; }
-.level__top .badge { margin: 0; }
-.level__num { font: 800 14px/1 var(--head); letter-spacing: 0.04em; text-transform: uppercase; color: var(--mint-deep); }
-.level.product--soon .level__num { color: var(--body); }
-.level--now { border: 2px solid var(--plum); }
-.level--now:hover { border-color: var(--plum-soft); transform: translateY(-2px); }
-.level--now .product__name { opacity: 1; }
-.level--now .product__desc { opacity: 1; }
-.levels__other { margin: 40px 0 12px; }
-.product--wide { gap: 20px; }
-@media (min-width: 768px) { .product--wide { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; } .product--wide .product__desc { margin-bottom: 0; } .product--wide .btn { flex-shrink: 0; } }
-
-/* ---------- 14. CTA penutup (plum) ---------- */
-.closing-cta { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.closing-cta h2 { max-width: 20ch; margin-bottom: 32px; }
-.closing-cta__alt { margin: 16px 0 0; font-size: 15px; }
 
 /* ---------- 15. Footer ---------- */
 .footer { background: var(--plum); color: var(--on-plum-muted); padding: 48px 0; border-top: 1px solid var(--on-plum-line); }
@@ -350,3 +244,7 @@ h3 { font-weight: 600; font-size: 19px; line-height: 1.3; margin: 0 0 8px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+.btn--mint { background: var(--mint); color: var(--plum); }
+.btn--mint:hover { background: #A3E5D2; }
+.modal__placeholder span { padding: 8px 14px; background: var(--lilac); }
