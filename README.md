@@ -42,6 +42,9 @@ Konten yang ditandai `GANTI` di `worksheet/index.html`:
 
 ## Struktur halaman Worksheet
 Mengikuti kerangka 17 langkah Sabri Suby: sapaan audiens, janji, penjelasan, masalah, kenapa cara lain gagal, solusi bernama ("Sistem Isi Sekali"), manfaat, bukti, penawaran, harga, langkah setelah klik, FAQ, lalu PS. Aturannya:
+- Satu ide utama: "AI belum kenal usahamu, jadi kenalkan sekali." Kalimat yang tidak mendukung ide ini dihapus.
+- Nada seperti ngobrol: "kamu", "nggak", kalimat pendek, tanpa istilah marketing yang tidak dijelaskan.
+- Pakai fakta dari worksheet, bukan pujian. Kalender Konten berupa rencana kosong yang diisi pembeli, dan sebagian prompt butuh input tambahan.
 - Setiap klaim harus punya bukti di halaman. Kalau tidak ada buktinya, hapus klaimnya.
 - Judul tiap section harus tetap masuk akal kalau dibaca sendiri dari atas ke bawah.
 - Contoh prompt di hero disalin dari tab Prompt Otomatis. Jangan diganti dengan teks karangan.
