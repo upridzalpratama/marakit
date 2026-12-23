@@ -1,7 +1,7 @@
 /* Halaman jualan AI Marketing Worksheet (/worksheet). Dipakai di atas css/styles.css.
    Teks adalah isi utama: besar, gelap, paragraf pendek. Gambar hanya bukti. */
 .lp { font-size: 17px; color: var(--plum); }
-.lp .lead, .lp .lp-copy p, .lp-body, .lp .section__sub, .lp-why dd, .lp-paths p, .lp-stack span { color: #443C48; }
+.lp .lead, .lp .lp-copy p, .lp .section__sub, .lp-paths p, .lp-stack span { color: #443C48; }
 .lp h2 { max-width: 22ch; }
 .lp .tabview__note, .lp .tabview__panel figcaption, .lp .tabview__tab { font-size: 16px; }
 @media (min-width: 768px) { .lp { font-size: 18px; } }
@@ -32,12 +32,9 @@
 /* Masalah dan alasan */
 .lp-copy p, .lp-ps p { font-size: 18px; line-height: 1.65; }
 .lp-copy h2 { margin-bottom: 20px; }
+.lp-quote { margin: 0 0 24px; padding: 20px 24px; border-radius: 4px 18px 18px 18px; background: var(--lilac); color: var(--plum); font-size: 19px; line-height: 1.5; max-width: 34em; }
 .lp-copy strong { color: var(--plum); }
-.lp-why { margin: 24px 0 0; }
-.lp-why div { padding: 20px 0; border-top: 1px solid var(--line-hover); }
-.lp-why dt { margin-bottom: 4px; font: 700 19px/1.35 var(--head); }
-.lp-why dd { margin: 0; }
-@media (min-width: 768px) { .lp-copy p, .lp-ps p { font-size: 20px; } .lp-why div { display: grid; grid-template-columns: 240px 1fr; gap: 32px; } }
+@media (min-width: 768px) { .lp-copy p, .lp-ps p { font-size: 20px; } }
 
 .lp-cta { margin-top: 56px; }
 .lp-paths { display: grid; gap: 28px; }
