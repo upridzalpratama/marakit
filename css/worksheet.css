@@ -1,0 +1,62 @@
+/* Halaman jualan AI Marketing Worksheet (/worksheet). Dipakai di atas css/styles.css.
+   Teks adalah isi utama: besar, gelap, paragraf pendek. Gambar hanya bukti. */
+.lp { font-size: 17px; color: var(--plum); }
+.lp .lead, .lp .lp-copy p, .lp-body, .lp .section__sub, .lp-why dd, .lp-paths p, .lp-stack span { color: #443C48; }
+.lp h2 { max-width: 22ch; }
+.lp .tabview__note, .lp .tabview__panel figcaption, .lp .tabview__tab { font-size: 16px; }
+@media (min-width: 768px) { .lp { font-size: 18px; } }
+
+/* Hero */
+.lp-hero { padding: 28px 0 56px; }
+.lp-hero__grid { display: grid; gap: 40px; }
+.lp-eyebrow { margin: 0 0 12px; color: var(--mint-deep); font-weight: 600; font-size: 16px; line-height: 1.45; max-width: 40ch; }
+.lp-hero h1 { font-size: 31px; line-height: 1.15; }
+.lp-under { margin: 12px 0 0; font-size: 16px; color: var(--body); }
+@media (min-width: 768px) { .lp-hero { padding: 64px 0 96px; } .lp-hero h1 { font-size: 44px; } }
+@media (min-width: 1024px) { .lp-hero__grid { grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; } }
+
+/* Contoh asli: data masuk, prompt keluar */
+.lp-demo { margin: 0; }
+.lp-demo__in { padding: 20px; border: 1px solid var(--line-hover); border-bottom: 0; border-radius: var(--radius-card) var(--radius-card) 0 0; background: var(--white); }
+.lp-demo__out { padding: 20px; border-radius: 0 0 var(--radius-card) var(--radius-card); background: var(--plum); }
+.lp-demo__label { margin: 0 0 12px; font: 700 17px/1.3 var(--head); }
+.lp-demo dl { margin: 0; display: grid; gap: 6px; font-size: 16px; line-height: 1.45; }
+.lp-demo dl div { display: grid; grid-template-columns: 92px 1fr; gap: 8px; }
+.lp-demo dt { color: var(--body); }
+.lp-demo dd { margin: 0; font-weight: 600; }
+.lp-demo__out p { color: rgba(255, 255, 255, 0.86); font-size: 16px; line-height: 1.6; }
+.lp-demo__out .lp-demo__label { color: var(--mint); }
+.lp-demo mark { background: none; color: var(--mint); font-weight: 600; }
+.lp-demo figcaption { margin-top: 12px; font-size: 16px; line-height: 1.45; color: var(--body); }
+
+/* Masalah dan alasan */
+.lp-copy p, .lp-ps p { font-size: 18px; line-height: 1.65; }
+.lp-copy h2 { margin-bottom: 20px; }
+.lp-copy strong { color: var(--plum); }
+.lp-why { margin: 24px 0 0; }
+.lp-why div { padding: 20px 0; border-top: 1px solid var(--line-hover); }
+.lp-why dt { margin-bottom: 4px; font: 700 19px/1.35 var(--head); }
+.lp-why dd { margin: 0; }
+@media (min-width: 768px) { .lp-copy p, .lp-ps p { font-size: 20px; } .lp-why div { display: grid; grid-template-columns: 240px 1fr; gap: 32px; } }
+
+.lp-cta { margin-top: 56px; }
+.lp-paths { display: grid; gap: 28px; }
+.lp-paths article { padding-top: 20px; border-top: 3px solid var(--mint-deep); }
+@media (min-width: 900px) { .lp-paths { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+
+/* Penawaran */
+.lp-offer { display: grid; gap: 40px; }
+.lp-stack { gap: 20px; align-content: start; }
+.lp-stack strong { display: block; font: 700 18px/1.4 var(--head); }
+.lp-price { padding: 28px 24px; border-radius: var(--radius-card); background: var(--plum); color: var(--white); }
+.lp-price p, .lp-price li { color: rgba(255, 255, 255, 0.86); }
+.lp-price .lp-price__name { margin: 0; color: var(--white); font-weight: 600; }
+.lp-price .lp-price__num { margin: 4px 0 12px; color: var(--mint); font: 800 48px/1.1 var(--head); letter-spacing: -0.02em; }
+.lp-price h3 { margin: 28px 0 12px; font-size: 18px; }
+.lp-price ol { display: grid; gap: 8px; margin: 0; padding-left: 22px; font-size: 16px; }
+.lp-price :focus-visible { outline-color: var(--mint); }
+@media (min-width: 960px) { .lp-offer { grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: start; } .lp-price { position: sticky; top: 88px; padding: 36px; } }
+
+.lp-ps .btn { margin-top: 12px; }
+.lp-price .btn { padding-left: 12px; padding-right: 12px; }
+@media (max-width: 599px) { .lp-hero .btn, .lp-cta .btn, .lp-ps .btn { width: 100%; } }

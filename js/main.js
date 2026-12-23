@@ -6,7 +6,7 @@
   var CONFIG = {
     whatsappNumber: "6281220694447", // format internasional tanpa +
     lynkUrl: "https://lynk.id/upridzal/17vdrmmmrpx4/checkout", // halaman checkout Lynk.id. Kalau dikosongkan, tombol beli membuka WhatsApp.
-    demoUrl: "", // GANTI: link video demo (YouTube, Google Drive, atau file .mp4). Selama kosong, modal menampilkan placeholder.
+    demoUrl: "", // GANTI: link video demo (YouTube, Google Drive, atau file .mp4). Selama kosong, tombol demo disembunyikan.
     social: {
       instagram: "",        // GANTI: Instagram Marakit (footer). Link disembunyikan selama kosong.
       tiktok: ""            // GANTI: TikTok Marakit (footer).
@@ -122,18 +122,6 @@
     });
   });
 
-  /* ---------- Daftar tunggu produk berikutnya ---------- */
-  document.querySelectorAll("a[data-waitlist]").forEach(function (el) {
-    var product = el.getAttribute("data-waitlist");
-    el.setAttribute("href", waUrl("Halo Marakit, saya mau dikabari saat " + product + " rilis."));
-    el.addEventListener("click", function () { track("click_waitlist", { product: product }); });
-  });
-
-  // Klik internal yang perlu dicatat (announcement bar).
-  document.querySelectorAll("a[data-track]").forEach(function (el) {
-    el.addEventListener("click", function () { track("cta_click", { location: el.getAttribute("data-track") }); });
-  });
-
   /* ---------- Link sosial: disembunyikan selama URL kosong ---------- */
   document.querySelectorAll("a[data-social]").forEach(function (el) {
     var url = CONFIG.social[el.getAttribute("data-social")];
@@ -167,7 +155,7 @@
     if (!modal) return;
     if (typeof modal.close === "function") modal.close(); else modal.removeAttribute("open");
   }
-  document.querySelectorAll("[data-demo]").forEach(function (el) { el.addEventListener("click", openDemo); });
+  document.querySelectorAll("[data-demo]").forEach(function (el) { el.hidden = !CONFIG.demoUrl; el.addEventListener("click", openDemo); });
   if (modal) {
     modal.querySelectorAll("[data-close]").forEach(function (el) { el.addEventListener("click", closeDemo); });
     // Klik di luar kotak modal menutupnya.
@@ -202,21 +190,6 @@
       });
     });
   });
-
-  /* ---------- Menu mobile (hamburger) ---------- */
-  var toggle = document.querySelector(".nav__toggle");
-  var menu = document.getElementById("nav-menu");
-  function setMenu(open) {
-    if (!toggle || !menu) return;
-    toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    toggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
-    menu.classList.toggle("is-open", open);
-  }
-  if (toggle && menu) {
-    toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
-    menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
-  }
 
   /* ---------- Sticky bar beli di mobile ---------- */
   var buybar = document.querySelector(".buybar");

@@ -10,7 +10,7 @@ const HEADER = {
   "X-Robots-Tag": "noindex, nofollow",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
-  "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://iframe.mediadelivery.net; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+  "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; frame-src https://iframe.mediadelivery.net; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
 };
 const kirim = (judul, isi, { status = 200, sesi = null, admin = false } = {}) =>
   new Response(t.halaman(judul, isi, sesi, admin), { status, headers: HEADER });

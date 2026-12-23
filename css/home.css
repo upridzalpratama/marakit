@@ -25,8 +25,6 @@
 .home-product--solo .home-product__desc, .home-product--solo .home-product__price { color: var(--on-plum-muted); }
 .home-product--solo .checklist li::before { background-color: var(--plum-soft); }
 .home-product--solo a:focus-visible { outline-color: var(--mint); }
-.btn--mint { background: var(--mint); color: var(--plum); }
-.btn--mint:hover { background: #A3E5D2; }
 
 .home-table { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 16px; }
 .home-table th, .home-table td { padding: 16px 12px 16px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -42,3 +40,9 @@
   .home-table td:nth-child(2)::before { content: "Worksheet: "; font-weight: 600; }
   .home-table td:nth-child(3)::before { content: "Solo: "; font-weight: 600; }
 }
+
+.home-soon { list-style: none; margin: 16px 0 0; padding: 0; }
+.home-soon li { display: grid; gap: 12px; padding: 24px 0; border-top: 1px solid var(--line); }
+.home-soon p { color: var(--body); }
+.home-soon a { color: var(--mint-deep); font-weight: 600; white-space: nowrap; }
+@media (min-width: 768px) { .home-soon li { grid-template-columns: 1fr auto; gap: 40px; align-items: center; } }
