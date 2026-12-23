@@ -1,4 +1,4 @@
-// Cek halaman pre-order Marakit Solo sebelum tayang: gagal (exit 1) kalau solo/config.js masih punya nilai TODO.
+// Cek halaman jualan Marakit Solo sebelum tayang: gagal (exit 1) kalau solo/config.js masih punya nilai TODO.
 // Jalankan: node tools/check-solo.mjs
 // Supaya deploy otomatis ikut gagal, isi Build Command di Vercel dengan perintah ini.
 import { readFileSync } from "node:fs";
@@ -22,10 +22,8 @@ const todo = [];
 })(cfg, "");
 
 const problems = [...todo.map((k) => `${k} masih TODO`)];
-if (!["buka", "tercapai", "tutup"].includes(cfg.status)) problems.push(`status harus "buka", "tercapai", atau "tutup" (sekarang: ${cfg.status})`);
-if (!todo.includes("closeAt") && !/[+-]07:00$/.test(cfg.closeAt)) problems.push("closeAt harus memakai zona WIB, akhiran +07:00");
-if (!todo.includes("closeAt") && isNaN(new Date(cfg.closeAt))) problems.push("closeAt bukan tanggal yang valid");
-for (const k of ["checkoutUrl", "checklistUrl", "releaseFormUrl"]) {
+if (!/\+07:00$/.test(cfg.earlyEndsAt) || isNaN(new Date(cfg.earlyEndsAt))) problems.push("earlyEndsAt harus tanggal valid dengan akhiran +07:00 (WIB)");
+for (const k of ["checkoutUrl", "checklistUrl"]) {
   if (!todo.includes(k) && !/^https:\/\//.test(cfg[k])) problems.push(`${k} harus diawali https://`);
 }
 

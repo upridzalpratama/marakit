@@ -1,0 +1,44 @@
+/* Halaman awal (marakit.com). Dipakai di atas css/styles.css. */
+.home-nav { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+.home-nav a { display: inline-block; padding: 10px 0; color: var(--plum); font-size: 16px; font-weight: 600; text-decoration: none; }
+.home-nav a:hover { text-decoration: underline; text-decoration-color: var(--mint-deep); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+.home-hero { padding: 40px 0 var(--section-y); }
+.home-hero h1 { max-width: 20ch; }
+.home-hero .lead { max-width: 56ch; }
+@media (min-width: 768px) { .home-hero { padding-top: 72px; } }
+@media (min-width: 1280px) { .home-hero h1 { font-size: 52px; } }
+
+.home-products { display: grid; gap: 16px; }
+@media (min-width: 768px) { .home-products { grid-template-columns: 1fr 1fr; gap: 24px; } }
+.home-product { display: flex; flex-direction: column; }
+.home-product h2 { font-size: 26px; }
+.home-product .caption { font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--mint-deep); }
+.home-product__desc { color: var(--body); }
+.home-product .checklist { flex: 1; align-content: start; margin: 4px 0 24px; }
+.home-product__price { margin: 0 0 16px; color: var(--body); }
+.home-product__price strong { margin-right: 6px; color: var(--plum); font: 800 28px/1.2 var(--head); }
+
+/* Kartu Solo: plum dengan aksen mint */
+.home-product--solo, .home-product--solo:hover { background: var(--plum); border-color: var(--plum); color: var(--on-plum); }
+.home-product--solo .caption, .home-product--solo .home-product__price strong { color: var(--mint); }
+.home-product--solo .home-product__desc, .home-product--solo .home-product__price { color: var(--on-plum-muted); }
+.home-product--solo .checklist li::before { background-color: var(--plum-soft); }
+.home-product--solo a:focus-visible { outline-color: var(--mint); }
+.btn--mint { background: var(--mint); color: var(--plum); }
+.btn--mint:hover { background: #A3E5D2; }
+
+.home-table { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 16px; }
+.home-table th, .home-table td { padding: 16px 12px 16px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.home-table thead th { font-family: var(--head); font-weight: 700; }
+.home-table tbody th { width: 26%; color: var(--body); font-weight: 400; }
+/* HP: tiap baris jadi blok, supaya kolom tidak sempit */
+@media (max-width: 599px) {
+  .home-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .home-table tr { display: block; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .home-table tbody th, .home-table td { display: block; width: auto; padding: 0; border: 0; }
+  .home-table tbody th { margin-bottom: 8px; color: var(--plum); font: 700 17px/1.4 var(--head); }
+  .home-table td { margin-bottom: 6px; }
+  .home-table td:nth-child(2)::before { content: "Worksheet: "; font-weight: 600; }
+  .home-table td:nth-child(3)::before { content: "Solo: "; font-weight: 600; }
+}
