@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Marketing Worksheet untuk UMKM | Marakit</title>
+  <meta name="description" content="42 prompt marketing yang terisi otomatis dari profil bisnismu. Untuk UMKM yang ingin memakai ChatGPT, Claude, atau Gemini tanpa ribet.">
+  <link rel="canonical" href="https://marakit.com/worksheet">
+  <meta name="theme-color" content="#3A1F3D">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+  <meta property="og:type" content="product">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Marakit">
+  <meta property="og:url" content="https://marakit.com/worksheet">
+  <meta property="og:title" content="AI Marketing Worksheet untuk UMKM | Marakit">
+  <meta property="og:description" content="42 prompt marketing yang terisi otomatis dari profil bisnismu. Untuk UMKM yang ingin memakai ChatGPT, Claude, atau Gemini tanpa ribet.">
+  <meta property="og:image" content="https://marakit.com/assets/og-worksheet.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "AI Marketing Worksheet untuk UMKM",
+    "description": "Worksheet Google Sheets berisi 42 prompt marketing yang terisi otomatis dari profil bisnismu, untuk dipakai di ChatGPT, Claude, atau Gemini.",
+    "image": "https://marakit.com/assets/og-worksheet.png",
+    "brand": { "@type": "Brand", "name": "Marakit" },
+    "offers": [
+      { "@type": "Offer", "price": "59000", "priceCurrency": "IDR", "availability": "https://schema.org/InStock", "url": "https://marakit.com/worksheet#harga" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Marakit",
+    "alternateName": "Startiq Digital",
+    "url": "https://marakit.com/",
+    "logo": "https://marakit.com/assets/brand/logo-mark.png",
+    "email": "hello@marakit.com"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Apakah harus pakai ChatGPT berbayar?", "acceptedAnswer": { "@type": "Answer", "text": "Tidak. Versi gratis ChatGPT, Claude, atau Gemini sudah cukup." } },
+      { "@type": "Question", "name": "Bisa dibuka di HP?", "acceptedAnswer": { "@type": "Answer", "text": "Bisa, lewat aplikasi Google Sheets." } },
+      { "@type": "Question", "name": "Saya belum punya usaha, cocok?", "acceptedAnswer": { "@type": "Answer", "text": "Cocok. Ada jalur khusus \"Baru mau mulai\"." } },
+      { "@type": "Question", "name": "Apa bedanya dengan template prompt gratis?", "acceptedAnswer": { "@type": "Answer", "text": "Prompt di sini terisi otomatis dari profil bisnismu, jadi hasilnya sesuai usahamu, bukan generik." } },
+      { "@type": "Question", "name": "Bagaimana cara menerima produknya?", "acceptedAnswer": { "@type": "Answer", "text": "Setelah bayar di Lynk.id, link Google Sheets dikirim ke email. Klik \"Buat salinan\" dan worksheet jadi milikmu." } },
+      { "@type": "Question", "name": "Apakah ada update?", "acceptedAnswer": { "@type": "Answer", "text": "Ya, pembeli mendapat update gratis." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke konten</a>
+
+  <!-- 1. Announcement bar -->
+  <div class="announce">
+    <div class="container announce__inner">
+      <p>Marakit AI Agency dan produk lainnya segera hadir.</p>
+      <a href="#segera-hadir" data-track="announce_kabari">Kabari saya</a>
+    </div>
+  </div>
+
+  <!-- 2. Navbar -->
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a class="brand" href="/" aria-label="Marakit, beranda">
+        <img class="brand__mark" src="/assets/brand/logo-mark.webp" alt="" width="36" height="36">
+        <span class="brand__text">
+          <img class="brand__word" src="/assets/brand/wordmark-plum.webp" alt="Marakit" width="99" height="20">
+        </span>
+      </a>
+      <nav class="nav__menu" id="nav-menu" aria-label="Navigasi utama">
+        <ul class="nav__links">
+          <li><a href="#isi-produk">Isi Produk</a></li>
+          <li><a href="#cara-kerja">Cara Kerja</a></li>
+          <li><a href="#harga">Harga</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--primary btn--sm" href="https://wa.me/6281220694447" data-buy data-loc="navbar" target="_blank" rel="noopener">Beli sekarang</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 3. Hero -->
+    <section class="hero section--bone" id="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="badge">Untuk UMKM yang baru mulai pakai AI</span>
+          <h1>Isi profil bisnismu sekali. 42 prompt marketing langsung siap dipakai.</h1>
+          <p class="lead">Worksheet Google Sheets yang mengubah ChatGPT, Claude, atau Gemini jadi asisten marketing usahamu. Lengkap dengan jalur sesuai kondisi usaha, kalender konten, dan tracker iklan.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://wa.me/6281220694447" data-buy data-loc="hero" target="_blank" rel="noopener">Beli sekarang, Rp59.000</a>
+            <button class="btn btn--secondary" type="button" data-demo>
+              <svg class="btn__icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 5.5v9l7-4.5z" fill="currentColor"/></svg>
+              Lihat demo 60 detik
+            </button>
+          </div>
+          <ul class="hero__points">
+            <li>Bisa dibuka di HP</li>
+            <li>Tanpa perlu paham teknis</li>
+            <li>Akses selamanya</li>
+          </ul>
+        </div>
+
+        <!-- Screenshot tab Jalur Kamu. Placeholder di bawahnya hanya tampil kalau gambar gagal dimuat. -->
+        <div class="hero__visual">
+          <div class="device">
+            <div class="device__screen">
+              <img src="/assets/steps/jalur-kamu.webp" alt="Tab Jalur Kamu di Google Sheets, berisi prompt yang sudah terisi data bisnis dan siap di-copy" width="1400" height="797" fetchpriority="high" onerror="this.remove()">
+              <div class="device__placeholder" aria-hidden="true"><span>SCREENSHOT WORKSHEET</span></div>
+            </div>
+            <div class="device__base" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Masalah -->
+    <section class="section section--white" id="masalah">
+      <div class="container">
+        <header class="section__head">
+          <h2>Kalau ini terdengar familiar, worksheet ini dibuat untukmu.</h2>
+        </header>
+        <div class="grid grid--3">
+          <article class="card problem">
+            <span class="problem__num">01</span>
+            <h3>Pakai AI, tapi hasilnya kayak robot dan nggak nyambung dengan usahamu.</h3>
+          </article>
+          <article class="card problem">
+            <span class="problem__num">02</span>
+            <h3>Bingung mau posting apa, akhirnya akun sepi berminggu-minggu.</h3>
+          </article>
+          <article class="card problem">
+            <span class="problem__num">03</span>
+            <h3>Istilah marketing seperti CTR dan ROAS bikin minder duluan.</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Cara Kerja -->
+    <section class="section section--dark" id="cara-kerja">
+      <div class="container">
+        <header class="section__head">
+          <h2>Empat langkah, dari kosong sampai siap posting.</h2>
+        </header>
+        <ol class="howto">
+          <li class="howto__step">
+            <div class="howto__text">
+              <span class="step__num mono">01</span>
+              <h3>Isi profil bisnis selengkap mungkin.</h3>
+              <p>Nama usaha, produk, harga, target pelanggan, sampai keunggulanmu dibanding kompetitor. Cukup sekali, karena semua prompt mengambil data dari tab ini.</p>
+              <p>Bingung mengisinya? Ada prompt khusus yang mewawancaraimu satu per satu.</p>
+            </div>
+            <figure class="howto__shot">
+              <a href="/assets/steps/profil-bisnis.webp" target="_blank" rel="noopener" aria-label="Buka screenshot ukuran penuh"><img src="/assets/steps/profil-bisnis.webp" alt="Tab Profil Bisnis: kolom nama bisnis, kategori usaha, produk, rentang harga, target pelanggan, dan keunggulan" width="781" height="458" loading="lazy"></a>
+            </figure>
+          </li>
+          <li class="howto__step">
+            <div class="howto__text">
+              <span class="step__num mono">02</span>
+              <h3>Pilih jalur sesuai kondisi usahamu.</h3>
+              <p>Baru mau mulai, sudah jalan tapi belum online, atau sudah aktif online. Pilih satu, dan lima prompt terpenting untuk kondisimu langsung muncul.</p>
+              <p>Promptnya sudah terisi data bisnismu. Tinggal copy, tempel ke ChatGPT, Claude, atau Gemini, lalu pakai hasilnya.</p>
+            </div>
+            <figure class="howto__shot">
+              <a href="/assets/steps/jalur-kamu.webp" target="_blank" rel="noopener" aria-label="Buka screenshot ukuran penuh"><img src="/assets/steps/jalur-kamu.webp" alt="Tab Jalur Kamu: pilihan kondisi usaha dan daftar prompt siap copy yang sudah terisi data bisnis" width="1400" height="797" loading="lazy"></a>
+            </figure>
+          </li>
+          <li class="howto__step">
+            <div class="howto__text">
+              <span class="step__num mono">03</span>
+              <h3>Jalankan checklist sampai tuntas.</h3>
+              <p>Checklist Persiapan menunjukkan apa yang wajib disiapkan lebih dulu, dari akun WhatsApp Business sampai 10 foto produk yang layak tampil.</p>
+              <p>Progresmu terhitung otomatis sesuai jalur, jadi kamu tahu persis apa yang belum dan tidak ada yang terlewat.</p>
+            </div>
+            <figure class="howto__shot">
+              <a href="/assets/steps/checklist.webp" target="_blank" rel="noopener" aria-label="Buka screenshot ukuran penuh"><img src="/assets/steps/checklist.webp" alt="Tab Checklist Persiapan: progres sesuai jalur, jumlah item wajib yang selesai, dan daftar persiapan per fase" width="1400" height="794" loading="lazy"></a>
+            </figure>
+          </li>
+          <li class="howto__step">
+            <div class="howto__text">
+              <span class="step__num mono">04</span>
+              <h3>Pakai prompt otomatisnya.</h3>
+              <p>Begitu profil terisi, tab Prompt Otomatis langsung berisi 31 prompt yang sudah lengkap dengan data bisnismu, dari riset pelanggan sampai ide konten.</p>
+              <p>Salin dari kolom Prompt siap copy, tempel ke ChatGPT, Claude, atau Gemini. Kolom Kapan dipakai memberi tahu waktu yang tepat untuk tiap prompt.</p>
+            </div>
+            <figure class="howto__shot">
+              <a href="/assets/steps/prompt-otomatis.webp" target="_blank" rel="noopener" aria-label="Buka screenshot ukuran penuh"><img src="/assets/steps/prompt-otomatis.webp" alt="Tab Prompt Otomatis: daftar prompt per kategori dengan kolom Prompt siap copy yang sudah terisi data bisnis" width="1400" height="800" loading="lazy"></a>
+            </figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Untuk Siapa -->
+    <section class="section section--white" id="untuk-siapa">
+      <div class="container">
+        <header class="section__head">
+          <h2>Ada jalur untuk setiap kondisi usaha.</h2>
+          <p class="section__sub">Pilih yang paling mirip dengan kondisimu sekarang. Prompt yang muncul menyesuaikan.</p>
+        </header>
+        <div class="grid grid--3">
+          <article class="card path">
+            <p class="caption">Jalur 1</p>
+            <h3>Baru mau mulai</h3>
+            <ul class="checklist">
+              <li>Validasi ide</li>
+              <li>Harga jual</li>
+              <li>Nama usaha</li>
+              <li>10 pembeli pertama</li>
+            </ul>
+          </article>
+          <article class="card path">
+            <p class="caption">Jalur 2</p>
+            <h3>Sudah jalan tapi belum online</h3>
+            <ul class="checklist">
+              <li>Profil</li>
+              <li>Caption pertama</li>
+              <li>Balas DM</li>
+              <li>Broadcast WhatsApp</li>
+            </ul>
+          </article>
+          <article class="card path">
+            <p class="caption">Jalur 3</p>
+            <h3>Sudah aktif online</h3>
+            <ul class="checklist">
+              <li>Content pillar</li>
+              <li>Kalender konten</li>
+              <li>Hook video</li>
+              <li>Iklan</li>
+              <li>Evaluasi</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Isi Produk: satu kartu per tab di Google Sheets -->
+    <!-- GANTI kalau perlu: cek ulang deskripsi singkat tiap tab supaya sesuai isi worksheet. -->
+    <section class="section section--bone" id="isi-produk">
+      <div class="container">
+        <header class="section__head">
+          <h2>Isi worksheet, tab demi tab.</h2>
+          <p class="section__sub">Semua ada di satu file Google Sheets, dan semuanya kamu dapat.</p>
+        </header>
+
+        <!-- Preview tab worksheet. Tombol tab mengganti screenshot; tanpa JS semua screenshot tampil berurutan. -->
+        <div class="tabview" data-tabview>
+          <div class="tabview__tabs" role="tablist" aria-label="Lihat isi tab worksheet">
+            <button type="button" class="tabview__tab" role="tab" id="tvt-kalender" aria-controls="tvp-kalender" aria-selected="true" tabindex="0">Kalender Konten</button>
+            <button type="button" class="tabview__tab" role="tab" id="tvt-iklan" aria-controls="tvp-iklan" aria-selected="false" tabindex="-1">Tracker Iklan</button>
+            <button type="button" class="tabview__tab" role="tab" id="tvt-wa" aria-controls="tvp-wa" aria-selected="false" tabindex="-1">Tracker WhatsApp</button>
+          </div>
+          <figure class="tabview__panel is-active" role="tabpanel" id="tvp-kalender" aria-labelledby="tvt-kalender">
+            <div class="tabview__shot"><a href="/assets/steps/kalender-konten.webp" target="_blank" rel="noopener" aria-label="Buka screenshot ukuran penuh"><img src="/assets/steps/kalender-konten.webp" alt="Tab Kalender Konten: rencana 30 hari dengan kolom pillar, format, hook, ajakan bertindak, dan platform" width="1400" height="795" loading="lazy"></a></div>
+            <figcaption>Rencana posting 30 hari. Isi tanggal mulai, tanggal dan hari menyesuaikan sendiri, dan porsi konten jualan terhitung otomatis.</figcaption>
+          </figure>
+          <figure class="tabview__panel" role="tabpanel" id="tvp-iklan" aria-labelledby="tvt-iklan">
+            <div class="tabview__shot"><a href="/assets/steps/tracker-iklan.webp" target="_blank" rel="noopener" aria-label="Buka screenshot ukuran penuh"><img src="/assets/steps/tracker-iklan.webp" alt="Tab Tracker Iklan: target CPA dan ROAS, ringkasan budget dan omzet, serta tabel iklan per minggu" width="1400" height="797" loading="lazy"></a></div>
+            <figcaption>Isi angka dari Ads Manager tiap minggu. CTR, CPC, CPA, dan ROAS terhitung otomatis, lengkap dengan saran scale atau perbaiki.</figcaption>
+          </figure>
+          <figure class="tabview__panel" role="tabpanel" id="tvp-wa" aria-labelledby="tvt-wa">
+            <div class="tabview__shot"><a href="/assets/steps/tracker-whatsapp.webp" target="_blank" rel="noopener" aria-label="Buka screenshot ukuran penuh"><img src="/assets/steps/tracker-whatsapp.webp" alt="Tab Tracker WhatsApp: biaya per chat, closing rate, dan ROAS dari iklan yang mengarah ke WhatsApp" width="1400" height="797" loading="lazy"></a></div>
+            <figcaption>Untuk iklan dan boost yang mengarah ke chat WhatsApp. Hasilnya diukur dari chat masuk dan yang jadi membeli.</figcaption>
+          </figure>
+          <p class="tabview__note">Angka di tracker adalah contoh. Ganti dengan angka usahamu sendiri.</p>
+        </div>
+
+        <div class="tabs-grid">
+          <article class="card tab-card">
+            <h3>Mulai Di Sini</h3>
+            <p>Panduan singkat memakai worksheet, dari langkah pertama sampai prompt pertama.</p>
+          </article>
+          <article class="card tab-card">
+            <h3>Profil Bisnis</h3>
+            <p>Isi sekali: usaha, produk, pelanggan, keunggulan, dan gaya bahasa. Semua prompt mengambil data dari sini.</p>
+          </article>
+          <article class="card tab-card">
+            <h3>Jalur Kamu</h3>
+            <p>Pilih kondisi usahamu, lalu ikuti urutan prompt yang paling relevan.</p>
+          </article>
+          <article class="card tab-card">
+            <span class="tab-card__count">30 item</span>
+            <h3>Checklist Persiapan</h3>
+            <p>Hal yang perlu disiapkan sebelum mulai jualan dan posting.</p>
+          </article>
+          <article class="card tab-card">
+            <span class="tab-card__count">31 prompt</span>
+            <h3>Prompt Otomatis</h3>
+            <p>Prompt marketing yang langsung terisi profil bisnismu.</p>
+          </article>
+          <article class="card tab-card">
+            <span class="tab-card__count">13 kalimat perbaikan</span>
+            <h3>Prompt Lanjutan</h3>
+            <p>Kalimat untuk memoles hasil AI yang belum pas.</p>
+          </article>
+          <article class="card tab-card">
+            <span class="tab-card__count">30 hari</span>
+            <h3>Kalender Konten</h3>
+            <p>Rencana posting sebulan, tinggal isi dan jalankan.</p>
+          </article>
+          <article class="card tab-card">
+            <h3>Tracker Iklan</h3>
+            <p>Catat biaya dan hasil iklan, lengkap dengan penjelasan angkanya.</p>
+          </article>
+          <article class="card tab-card">
+            <span class="tab-card__count">26 istilah</span>
+            <h3>Kamus Istilah</h3>
+            <p>Istilah seperti CTR dan ROAS, dijelaskan dengan bahasa sehari-hari.</p>
+          </article>
+          <article class="card tab-card">
+            <span class="tab-card__count">11 prompt</span>
+            <h3>Prompt Pro</h3>
+            <p>Prompt lanjutan, dari balas ulasan Google Maps sampai kampanye musiman.</p>
+          </article>
+          <article class="card tab-card">
+            <h3>Tracker WhatsApp</h3>
+            <p>Catat chat masuk dan penjualan dari WhatsApp, supaya kamu tahu promo mana yang jalan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Harga -->
+    <section class="section section--white" id="harga">
+      <div class="container">
+        <header class="section__head">
+          <h2>Satu harga, semua isi.</h2>
+          <p class="section__sub">Tidak ada versi lain dan tidak ada biaya bulanan.</p>
+        </header>
+        <article class="card price-card" id="harga-worksheet">
+          <div class="price-card__main">
+            <span class="badge">Level 1 · Semua tab, satu harga</span>
+            <h3>AI Marketing Worksheet untuk UMKM</h3>
+            <p class="price-card__price"><span class="mono">Rp59.000</span></p>
+            <p class="price-card__for">Sekali bayar, akses selamanya. Semua tab ini langsung jadi milikmu.</p>
+            <a class="btn btn--primary btn--block" href="https://wa.me/6281220694447" data-buy data-loc="harga" target="_blank" rel="noopener">Beli sekarang, Rp59.000</a>
+          </div>
+          <ul class="checklist price-card__list">
+            <li>Mulai Di Sini dan Profil Bisnis</li>
+            <li>Jalur Kamu</li>
+            <li>Checklist Persiapan, 30 item</li>
+            <li>Prompt Otomatis, 31 prompt</li>
+            <li>Prompt Lanjutan, 13 kalimat perbaikan</li>
+            <li>Kalender Konten 30 hari</li>
+            <li>Tracker Iklan</li>
+            <li>Kamus Istilah, 26 istilah</li>
+            <li><strong>Prompt Pro, 11 prompt:</strong> balas ulasan Google Maps, kampanye Ramadan dan 11.11, script live jualan, kolaborasi influencer, follow-up pelanggan, program loyalitas, shot list foto HP, iklan klik ke WhatsApp, analisis ulasan, menanggapi komplain, dan ajakan konten pelanggan</li>
+            <li>Tracker WhatsApp</li>
+          </ul>
+        </article>
+        <p class="price-note">Pembayaran lewat Lynk.id. File dikirim otomatis ke email kamu.</p>
+      </div>
+    </section>
+
+    <!-- 9. Testimoni: disembunyikan sampai ada testimoni asli (CONFIG.showTestimonials di js/main.js). -->
+    <section class="section section--white" id="testimoni" hidden>
+      <div class="container">
+        <header class="section__head">
+          <h2>Kata mereka yang sudah pakai.</h2>
+        </header>
+        <div class="grid grid--3" data-testimonials></div>
+      </div>
+      <template id="testimonial-card">
+        <figure class="card testimonial">
+          <blockquote class="testimonial__quote"></blockquote>
+          <figcaption class="testimonial__who"><strong class="testimonial__name"></strong><span class="testimonial__biz"></span></figcaption>
+        </figure>
+      </template>
+    </section>
+
+    <!-- 10. FAQ -->
+    <section class="section section--bone" id="faq">
+      <div class="container container--narrow">
+        <header class="section__head">
+          <h2>Pertanyaan yang sering muncul.</h2>
+        </header>
+        <div class="faq">
+          <details name="faq" open>
+            <summary>Apakah harus pakai ChatGPT berbayar?</summary>
+            <p>Tidak. Versi gratis ChatGPT, Claude, atau Gemini sudah cukup.</p>
+          </details>
+          <details name="faq">
+            <summary>Bisa dibuka di HP?</summary>
+            <p>Bisa, lewat aplikasi Google Sheets.</p>
+          </details>
+          <details name="faq">
+            <summary>Saya belum punya usaha, cocok?</summary>
+            <p>Cocok. Ada jalur khusus "Baru mau mulai".</p>
+          </details>
+          <details name="faq">
+            <summary>Apa bedanya dengan template prompt gratis?</summary>
+            <p>Prompt di sini terisi otomatis dari profil bisnismu, jadi hasilnya sesuai usahamu, bukan generik.</p>
+          </details>
+          <details name="faq">
+            <summary>Bagaimana cara menerima produknya?</summary>
+            <p>Setelah bayar di Lynk.id, link Google Sheets dikirim ke email. Klik "Buat salinan" dan worksheet jadi milikmu.</p>
+          </details>
+          <!-- GANTI: pastikan kebijakan update ini benar. -->
+          <details name="faq">
+            <summary>Apakah ada update?</summary>
+            <p>Ya, pembeli mendapat update gratis.</p>
+          </details>
+          <!-- GANTI: tulis kebijakan refund, lalu hapus atribut hidden. Juga tambahkan ke FAQPage JSON-LD di head. -->
+          <details name="faq" hidden>
+            <summary>Bisa refund?</summary>
+            <p>[Isi kebijakan refund]</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Segera Hadir -->
+    <section class="section section--white" id="segera-hadir">
+      <div class="container">
+        <header class="section__head">
+          <h2>Yang sedang kami rakit</h2>
+          <p class="section__sub">Worksheet ini adalah Level 1. Level berikutnya sedang dirakit, masuk daftar tunggu dan kami kabari lewat WhatsApp saat rilis.</p>
+        </header>
+        <!-- Jenjang produk Marakit. GANTI kalau perlu: deskripsi Level 2 dan Personal Branding. -->
+        <ol class="levels">
+          <li class="card level level--now">
+            <div class="level__top"><span class="level__num">Level 1</span><span class="badge">Tersedia</span></div>
+            <h3 class="product__name">AI Marketing Worksheet untuk UMKM</h3>
+            <p class="product__desc">Mulai pakai AI untuk marketing: 42 prompt yang terisi otomatis dari profil bisnismu, kalender konten, dan tracker iklan.</p>
+            <a class="btn btn--primary" href="https://lynk.id/upridzal/17vdrmmmrpx4/checkout" data-buy data-loc="level" target="_blank" rel="noopener">Beli sekarang, Rp59.000</a>
+          </li>
+          <li class="card level product--soon">
+            <div class="level__top"><span class="level__num">Level 2</span><span class="badge badge--soon">Segera hadir</span></div>
+            <h3 class="product__name">AI Skills untuk Marketing</h3>
+            <p class="product__desc">Naik satu tingkat dari prompt: AI skills siap pakai yang menjalankan tugas marketing berulang dengan standar yang sama, tanpa menulis perintah dari nol.</p>
+            <a class="btn btn--secondary" href="https://wa.me/6281220694447" data-waitlist="AI Skills untuk Marketing" target="_blank" rel="noopener">Kabari saya</a>
+          </li>
+          <li class="card level product--soon">
+            <div class="level__top"><span class="level__num">Level 3</span><span class="badge badge--soon">Segera hadir</span></div>
+            <h3 class="product__name">Marakit AI Agency</h3>
+            <p class="product__desc">Sistem marketing yang dirakit dan dijalankan bersama tim Marakit, untuk brand yang ingin hasilnya lebih cepat.</p>
+            <a class="btn btn--secondary" href="https://wa.me/6281220694447" data-waitlist="Marakit AI Agency" target="_blank" rel="noopener">Kabari saya</a>
+          </li>
+        </ol>
+
+        <p class="caption levels__other">Produk lain</p>
+        <article class="card product product--soon product--wide">
+          <div>
+            <span class="badge badge--soon">Segera hadir</span>
+            <h3 class="product__name">Sistem untuk Personal Branding</h3>
+            <p class="product__desc">Untuk kamu yang ingin dikenal lewat keahlianmu sendiri: posisi, pilar konten, dan rutinitas posting yang bisa dijalankan tanpa tim.</p>
+          </div>
+          <a class="btn btn--secondary" href="https://wa.me/6281220694447" data-waitlist="Sistem untuk Personal Branding" target="_blank" rel="noopener">Kabari saya</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 12. CTA Penutup -->
+    <section class="section section--dark" id="mulai">
+      <div class="container closing-cta">
+        <h2>Mulai pakai AI untuk usahamu hari ini.</h2>
+        <a class="btn btn--light" href="https://wa.me/6281220694447" data-buy data-loc="penutup" target="_blank" rel="noopener">Beli sekarang, Rp59.000</a>
+        <p class="closing-cta__alt">Sekali bayar, akses selamanya. File dikirim otomatis ke email kamu.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 13. Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <p class="brand brand--light"><img class="brand__mark" src="/assets/brand/logo-mark.webp" alt="" width="36" height="36"><span class="brand__text"><img class="brand__word" src="/assets/brand/wordmark-white.webp" alt="Marakit" width="99" height="20"></span></p>
+        <p class="footer__tag">Sistemnya dirakit, bukan disewa.</p>
+        <p class="footer__note">Sebelumnya Startiq Digital, sejak 2025.</p>
+      </div>
+      <ul class="footer__links">
+        <li><a href="https://wa.me/6281220694447" data-wa="footer" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="#" data-social="instagram" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="#" data-social="tiktok" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="mailto:hello@marakit.com">hello@marakit.com</a></li>
+      </ul>
+      <p class="footer__legal">&copy; 2026 Marakit. Semua hak dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky bottom bar di mobile, muncul setelah melewati hero -->
+  <div class="buybar" aria-hidden="true">
+    <div class="buybar__info"><strong>AI Marketing Worksheet</strong><span>Akses selamanya</span></div>
+    <a class="btn btn--primary" href="https://wa.me/6281220694447" data-buy data-loc="sticky" target="_blank" rel="noopener" tabindex="-1">Beli Rp59.000</a>
+  </div>
+
+  <!-- Modal demo -->
+  <dialog class="modal" id="demo-modal" aria-labelledby="demo-title">
+    <div class="modal__head">
+      <h2 class="modal__title" id="demo-title">Demo 60 detik</h2>
+      <button class="modal__close" type="button" data-close aria-label="Tutup">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal__body" data-demo-body>
+      <div class="modal__placeholder"><span>VIDEO DEMO 60 DETIK</span></div>
+    </div>
+  </dialog>
+
+  <script src="/js/main.js" defer></script>
+  <script src="/js/fx.js" defer></script>
+</body>
+</html>

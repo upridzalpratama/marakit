@@ -1,46 +1,31 @@
-/* Konfigurasi halaman pre-order Marakit Solo (marakit.com/solo).
-   Semua nilai yang bisa berubah ada di sini. Nilai "TODO" wajib diisi sebelum tayang:
-   jalankan `node tools/check-solo.mjs`, yang gagal selama masih ada TODO. */
+/* Konfigurasi halaman jualan Marakit Solo (marakit.com/solo). Dipakai juga oleh halaman awal untuk harga.
+   Nilai "TODO" wajib diisi sebelum penjualan dibuka. Cek dengan: node tools/check-solo.mjs
+   Selama checkoutUrl masih TODO, tombol beli menjadi "Kabari saya saat dibuka" lewat WhatsApp. */
 window.SOLO_CONFIG = {
-  // "buka": semua tombol aktif.
-  // "tercapai": muncul teks "Target tercapai, produk sedang dibuat", tombol tetap aktif sampai penutupan.
-  // "tutup": tombol jadi "Kabari saat rilis" ke formulir, tidak ada link checkout pre-order.
-  // Setelah closeAt lewat, halaman otomatis memperlakukan status sebagai "tutup".
-  status: "buka",
-
   productName: "Marakit Solo", // pastikan ini nama produk final
 
-  pricePreorder: 149000, // rupiah, tanpa titik
-  priceRelease: 199000,
+  priceEarly: 99000,   // harga early release, rupiah tanpa titik
+  priceNormal: 149000, // harga setelah earlyEndsAt
+  // Batas harga early release, WIB. Halaman otomatis pindah ke priceNormal setelah waktu ini.
+  // Harga di Lynk.id TIDAK ikut berubah: ganti manual pada 2 Februari 2027.
+  earlyEndsAt: "2027-02-01T23:59:00+07:00",
 
-  buyers: 0,   // jumlah pembayaran di Lynk.id, diperbarui manual minimal sekali sehari
-  target: 10,
+  checkoutUrl: "TODO",  // checkout Marakit Solo Rp99.000 di Lynk.id
+  checklistUrl: "TODO", // produk gratis "Checklist 7 langkah" di Lynk.id
 
-  // Tanggal dan jam penutupan pre-order, waktu WIB. Format: "2027-01-05T23:59:00+07:00"
-  closeAt: "TODO",
-  // Tanggal kirim paling lambat kalau target tercapai. Format: "2027-01-19"
-  shipBy: "TODO",
+  accessDuration: "TODO", // jawaban FAQ "Berapa lama aksesnya?", misalnya "Selama kelas ini tersedia."
 
-  checkoutUrl: "TODO",    // checkout produk pre-order Rp149.000 di Lynk.id
-  checklistUrl: "TODO",   // produk gratis "Checklist 7 langkah" di Lynk.id
-  releaseFormUrl: "TODO", // formulir "Kabari saat rilis" (dipakai saat status tutup)
-
-  // Bagian "Siapa yang membuat": "Sampai [tanggal], Marakit sudah menjual [jumlah] produk."
+  // "Sampai [tanggal], Marakit sudah menjual [jumlah] produk."
   sales: {
-    asOf: "TODO",  // tanggal data, format: "2026-12-22"
-    count: "TODO"  // jumlah produk terjual, angka asli
+    asOf: "TODO", // format: "2026-12-22"
+    count: "TODO" // angka asli
   },
 
-  // Kontak untuk pertanyaan, refund, dan permintaan hapus data
   contact: {
     whatsapp: "6281220694447", // format internasional tanpa +
     email: "hello@marakit.com"
   },
 
-  // Analytics, sama seperti halaman utama. Kosong berarti tidak dimuat.
-  analytics: {
-    ga4Id: "",
-    metaPixelId: "",
-    clarityId: ""
-  }
+  // Kosong berarti tidak dimuat.
+  analytics: { ga4Id: "", metaPixelId: "", clarityId: "" }
 };

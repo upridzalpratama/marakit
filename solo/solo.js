@@ -1,4 +1,4 @@
-/* Halaman pre-order Marakit Solo: status, hitung mundur WIB, link checkout + UTM, tombol melayang, dan tracking.
+/* Halaman jualan Marakit Solo: harga dan hitung mundur WIB, link checkout + UTM, tombol melayang, dan tracking.
    Semua nilai dibaca dari solo/config.js. */
 (function () {
   "use strict";
@@ -46,123 +46,92 @@
     window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
     loadScript("https://www.clarity.ms/tag/" + encodeURIComponent(A.clarityId));
   }
-  // Event: page_view, view_price, click_preorder, click_checklist.
+  // Event: page_view, view_price, click_buy, click_checklist, click_waitlist.
   function track(name, params) {
-    params = Object.assign({ product: C.productName || "Marakit Solo", status: currentStatus() }, utm, params || {});
+    params = Object.assign({ product: C.productName, price: priceNow() }, utm, params || {});
     if (name !== "page_view" && window.gtag) window.gtag("event", name, params);
     if (window.fbq) {
       if (name === "page_view") return;
       window.fbq("trackCustom", name, params);
-      if (name === "click_preorder") window.fbq("track", "InitiateCheckout", { content_name: params.product, value: C.pricePreorder, currency: "IDR" });
+      if (name === "click_buy") window.fbq("track", "InitiateCheckout", { content_name: params.product, value: params.price, currency: "IDR" });
+      if (name === "click_waitlist") window.fbq("track", "Lead", { content_name: params.product });
     }
     if (window.clarity) window.clarity("event", name);
     if (window.location.hostname === "localhost") console.info("[track]", name, params);
   }
 
-  /* ---------- Format ---------- */
-  function rupiah(n) { return "Rp" + Number(n).toLocaleString("id-ID"); }
-  var closeAt = isSet(C.closeAt) ? new Date(C.closeAt) : null;
-  if (closeAt && isNaN(closeAt.getTime())) closeAt = null;
-  var shipBy = isSet(C.shipBy) ? new Date(C.shipBy + (C.shipBy.length === 10 ? "T00:00:00+07:00" : "")) : null;
-  if (shipBy && isNaN(shipBy.getTime())) shipBy = null;
+  /* ---------- Harga dan tanggal ---------- */
   var WIB = "Asia/Jakarta";
-  function fmtDate(d) { return d.toLocaleDateString("id-ID", { timeZone: WIB, weekday: "long", day: "numeric", month: "long", year: "numeric" }); }
-  function fmtDateTime(d) {
-    var time = d.toLocaleTimeString("id-ID", { timeZone: WIB, hour: "2-digit", minute: "2-digit", hour12: false }).replace(":", ".");
-    return fmtDate(d) + " pukul " + time + " WIB";
-  }
+  var endsAt = new Date(C.earlyEndsAt);
+  function isEarly() { return Date.now() < endsAt.getTime(); }
+  function priceNow() { return isEarly() ? C.priceEarly : C.priceNormal; }
+  function rupiah(n) { return "Rp" + Number(n).toLocaleString("id-ID"); }
+  function fmtDate(d) { return d.toLocaleDateString("id-ID", { timeZone: WIB, day: "numeric", month: "long", year: "numeric" }); }
+  function fmtTime(d) { return d.toLocaleTimeString("id-ID", { timeZone: WIB, hour: "2-digit", minute: "2-digit", hour12: false }).replace(":", "."); }
   function setText(sel, text) { document.querySelectorAll(sel).forEach(function (el) { el.textContent = text; }); }
 
-  /* ---------- Status ---------- */
-  // Status dari config, tapi setelah closeAt lewat halaman selalu dianggap tutup.
-  function currentStatus() {
-    if (closeAt && Date.now() >= closeAt.getTime()) return "tutup";
-    return ["buka", "tercapai", "tutup"].indexOf(C.status) >= 0 ? C.status : "buka";
-  }
+  var contact = C.contact;
+  function waUrl(text) { return "https://wa.me/" + contact.whatsapp + "?text=" + encodeURIComponent(text); }
+  var onSale = isSet(C.checkoutUrl);
 
   function render() {
-    var status = currentStatus();
-    document.body.setAttribute("data-status", status);
-    document.querySelectorAll("[data-when]").forEach(function (el) { el.hidden = el.getAttribute("data-when") !== status; });
-    document.querySelectorAll("[data-when-not]").forEach(function (el) { el.hidden = el.getAttribute("data-when-not") === status; });
-
-    var buyers = Number(C.buyers) || 0, target = Number(C.target) || 10;
-    setText("[data-buyers]", String(buyers));
-    setText("[data-target]", String(target));
-    document.querySelectorAll("[data-progress]").forEach(function (el) { el.style.width = Math.min(100, buyers / target * 100) + "%"; });
-    if (isSet(C.pricePreorder)) setText("[data-price-preorder]", rupiah(C.pricePreorder));
-    if (isSet(C.priceRelease)) setText("[data-price-release]", rupiah(C.priceRelease));
-    if (closeAt) setText("[data-close-text]", fmtDateTime(closeAt));
-    if (shipBy) setText("[data-ship-text]", fmtDate(shipBy));
-    if (isSet(C.sales && C.sales.asOf)) {
-      var asOf = new Date(C.sales.asOf + "T00:00:00+07:00");
-      if (!isNaN(asOf.getTime())) setText("[data-sales-date]", asOf.toLocaleDateString("id-ID", { timeZone: WIB, day: "numeric", month: "long", year: "numeric" }));
-    }
-    if (isSet(C.sales && C.sales.count)) setText("[data-sales-count]", String(C.sales.count));
-
-    // Tombol pre-order. Saat tutup: "Kabari saat rilis" ke formulir, tanpa link checkout.
-    document.querySelectorAll("a[data-preorder]").forEach(function (el) {
-      if (status === "tutup") {
-        el.textContent = "Kabari saat rilis";
-        el.setAttribute("href", isSet(C.releaseFormUrl) ? C.releaseFormUrl : "#");
-        el.setAttribute("data-kind", "release");
-      } else {
-        el.textContent = el.getAttribute("data-label-open").replace("Rp149.000", rupiah(C.pricePreorder || 149000));
-        el.setAttribute("href", isSet(C.checkoutUrl) ? withUtm(C.checkoutUrl) : "#");
-        el.setAttribute("data-kind", "checkout");
-      }
-      var external = /^https?:/.test(el.getAttribute("href"));
-      if (external) { el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener"); }
-      else { el.removeAttribute("target"); el.removeAttribute("rel"); }
+    var early = isEarly();
+    document.querySelectorAll("[data-early]").forEach(function (el) { el.hidden = !early; });
+    setText("[data-price-now]", rupiah(priceNow()));
+    setText("[data-price-early]", rupiah(C.priceEarly));
+    setText("[data-price-normal]", rupiah(C.priceNormal));
+    setText("[data-early-date]", fmtDate(endsAt));
+    setText("[data-early-datetime]", fmtDate(endsAt) + " pukul " + fmtTime(endsAt) + " WIB");
+    setText("[data-normal-date]", fmtDate(new Date(endsAt.getTime() + 864e5)));
+    // Selama link checkout belum diisi, tombol mengarah ke WhatsApp supaya tidak ada tombol mati.
+    document.querySelectorAll("a[data-buy]").forEach(function (el) {
+      el.textContent = onSale ? el.getAttribute("data-label").replace("{harga}", rupiah(priceNow())) : "Kabari saya saat dibuka";
+      el.href = onSale ? withUtm(C.checkoutUrl) : waUrl("Halo Marakit, saya mau dikabari saat " + C.productName + " dibuka.");
+      el.target = "_blank";
+      el.rel = "noopener";
     });
-    return status;
   }
+  render();
 
-  var lastStatus = render();
-
-  // Link checklist gratis
-  document.querySelectorAll("a[data-checklist]").forEach(function (el) {
-    if (isSet(C.checklistUrl)) { el.href = withUtm(C.checklistUrl); el.target = "_blank"; el.rel = "noopener"; }
-    el.addEventListener("click", function () { track("click_checklist", { location: "penutup" }); });
-  });
-
-  // Kontak
-  var contact = C.contact || {};
+  /* ---------- Bagian yang tampil hanya kalau datanya sudah diisi ---------- */
+  if (isSet(C.sales.asOf) && isSet(C.sales.count)) {
+    setText("[data-sales-date]", fmtDate(new Date(C.sales.asOf + "T00:00:00+07:00")));
+    setText("[data-sales-count]", Number(C.sales.count).toLocaleString("id-ID"));
+    document.querySelector("[data-sales]").hidden = false;
+  }
+  if (isSet(C.accessDuration)) {
+    setText("[data-access-text]", C.accessDuration);
+    document.querySelector("[data-access]").hidden = false;
+  }
+  if (isSet(C.checklistUrl)) {
+    var checklist = document.querySelector("a[data-checklist]");
+    checklist.href = withUtm(C.checklistUrl);
+    checklist.target = "_blank";
+    checklist.rel = "noopener";
+    checklist.addEventListener("click", function () { track("click_checklist", { location: "penutup" }); });
+    document.querySelector("[data-checklist-wrap]").hidden = false;
+  }
   document.querySelectorAll("a[data-contact-wa]").forEach(function (el) {
-    if (isSet(contact.whatsapp)) {
-      el.href = "https://wa.me/" + contact.whatsapp + "?text=" + encodeURIComponent("Halo Marakit, saya mau bertanya soal pre-order " + (C.productName || "Marakit Solo") + ".");
-      el.target = "_blank"; el.rel = "noopener";
-    } else { el.hidden = true; }
+    el.href = waUrl("Halo Marakit, saya mau bertanya soal " + C.productName + ".");
+    el.target = "_blank";
+    el.rel = "noopener";
   });
-  document.querySelectorAll("a[data-contact-email]").forEach(function (el) {
-    if (isSet(contact.email)) { el.href = "mailto:" + contact.email; el.textContent = contact.email; }
-  });
-
-  document.querySelectorAll("a[data-preorder]").forEach(function (el) {
-    el.addEventListener("click", function (e) {
-      if (el.getAttribute("href") === "#") e.preventDefault(); // link belum diisi di config
-      track(el.getAttribute("data-kind") === "release" ? "click_release" : "click_preorder", { location: el.getAttribute("data-loc") });
-    });
+  document.querySelectorAll("a[data-contact-email]").forEach(function (el) { el.href = "mailto:" + contact.email; el.textContent = contact.email; });
+  document.querySelectorAll("a[data-buy]").forEach(function (el) {
+    el.addEventListener("click", function () { track(onSale ? "click_buy" : "click_waitlist", { location: el.getAttribute("data-loc") }); });
   });
 
-  /* ---------- Hitung mundur ke satu tanggal tetap (WIB) ---------- */
-  var cd = document.querySelectorAll("[data-countdown]");
+  /* ---------- Hitung mundur ke satu tanggal tetap ---------- */
+  var timer = document.querySelector("[data-countdown]");
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function tick() {
-    if (!closeAt) return;
-    var ms = closeAt.getTime() - Date.now();
-    if (ms <= 0) {
-      cd.forEach(function (el) { el.textContent = "pre-order sudah ditutup"; });
-      if (lastStatus !== "tutup") lastStatus = render();
-      return;
-    }
-    var s = Math.floor(ms / 1000);
-    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
-    var text = (d ? d + " hari " : "") + pad(h) + " jam " + pad(m) + " menit " + pad(sec) + " detik";
-    cd.forEach(function (el) { el.textContent = text; });
+    var s = Math.floor((endsAt.getTime() - Date.now()) / 1000);
+    if (s < 0) { window.clearInterval(interval); render(); return; }
+    var d = Math.floor(s / 86400);
+    timer.textContent = (d ? d + " hari " : "") + pad(Math.floor(s % 86400 / 3600)) + " jam " + pad(Math.floor(s % 3600 / 60)) + " menit " + pad(s % 60) + " detik";
   }
-  tick();
-  if (closeAt) window.setInterval(tick, 1000);
+  var interval;
+  if (isEarly()) { interval = window.setInterval(tick, 1000); tick(); }
 
   /* ---------- Tombol melayang di HP ---------- */
   var float = document.querySelector(".solo-float");

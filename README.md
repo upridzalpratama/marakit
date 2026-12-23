@@ -5,7 +5,10 @@ Landing page untuk satu produk: **AI Marketing Worksheet untuk UMKM**, satu vers
 Plain HTML, CSS, dan JS tanpa build step. Bisa di-deploy ke Vercel, Netlify, Cloudflare Pages, atau hosting statis mana pun.
 
 ```
-index.html          landing page produk
+index.html          halaman awal: penjelasan singkat dua produk (css/home.css, js/home.js)
+worksheet/index.html halaman jualan AI Marketing Worksheet
+solo/               halaman jualan Marakit Solo
+api/, supabase/     member area Marakit Solo di /kelas
 css/styles.css      design token dan komponen
 js/main.js          CONFIG, link Lynk.id + UTM, demo modal, daftar tunggu, menu mobile, sticky bar, tracking
 js/fx.js            fade-in halus saat scroll (mati kalau "kurangi gerakan" aktif)
@@ -31,7 +34,7 @@ Semua di `js/main.js`, objek `CONFIG`:
 Gambar:
 - `assets/steps/`: screenshot tab worksheet (WebP, lebar 1400px). Profil Bisnis, Jalur Kamu, Checklist Persiapan, dan Prompt Otomatis dipakai di 4 langkah section Cara Kerja (Jalur Kamu juga di frame laptop hero). Kalender Konten, Tracker Iklan, dan Tracker WhatsApp dipakai di preview bertab di section Isi Produk. Ganti file dengan nama yang sama untuk memperbarui. Semua screenshot bisa diketuk untuk dibuka ukuran penuh.
 
-Konten yang ditandai `GANTI` di `index.html`:
+Konten yang ditandai `GANTI` di `worksheet/index.html`:
 - FAQ "Bisa refund?" masih disembunyikan (`hidden`) sampai kebijakan refund ditulis. Tambahkan juga ke FAQPage JSON-LD di `<head>`.
 - FAQ "Apakah ada update?": pastikan jawabannya benar.
 - Deskripsi singkat tiap tab di section Isi Produk.
@@ -66,14 +69,45 @@ UTM dari URL halaman (misalnya `?utm_source=tiktok`) disimpan per sesi, dikirim 
 `assets/og-worksheet.png` dibuat dari `tools/og-worksheet.html`. Edit templatenya lalu jalankan `node tools/render-og.mjs` (butuh Playwright).
 
 ## Marakit Solo (marakit.com/solo)
-Halaman pre-order terpisah, tidak mengubah halaman Worksheet. File ada di `solo/`:
-- `solo/config.js`: satu-satunya file yang perlu diubah. Status (`buka`, `tercapai`, `tutup`), harga, jumlah pembeli, target, tanggal tutup (WIB, akhiran `+07:00`), tanggal kirim, link checkout, link checklist gratis, link formulir "Kabari saat rilis", data penjualan Marakit, kontak, dan ID analytics.
-- `solo/index.html`, `solo/solo.js`, `solo/solo.css`: halaman, logika, dan style tambahan (dipakai di atas `css/styles.css`).
-- Setelah tanggal tutup lewat, halaman otomatis memperlakukan status sebagai `tutup`.
-- Jumlah pembeli (`buyers`) diperbarui manual, minimal sekali sehari, sesuai jumlah pembayaran di Lynk.id.
 
-Sebelum tayang: jalankan `node tools/check-solo.mjs`. Perintah ini gagal selama masih ada nilai `TODO` di config. Supaya deploy Vercel ikut gagal kalau masih ada TODO, isi Build Command di Vercel dengan `node tools/check-solo.mjs` (catatan: ini juga menahan deploy halaman utama sampai config Solo lengkap).
+Harga, batas waktu, link, dan data penjualan ada di `solo/config.js`. Halaman awal memakai harga yang sama.
 
-Event tracking: `page_view`, `view_price`, `click_preorder`, `click_checklist`, ditambah `click_release` saat status tutup. Parameter UTM dari URL ikut ke link checkout dan checklist.
+- Selama `checkoutUrl` masih `TODO`, tombol beli menjadi "Kabari saya saat dibuka" (WhatsApp).
+- Data penjualan, lama akses, dan link checklist disembunyikan selama nilainya masih `TODO`.
+- Harga di halaman naik otomatis setelah `earlyEndsAt`. **Harga di Lynk.id harus diganti manual pada 2 Februari 2027.**
+- Event: `page_view`, `view_price`, `click_buy`, `click_checklist`, `click_waitlist`.
+- `node tools/check-solo.mjs` gagal selama masih ada `TODO`. Jalankan sebelum membuka penjualan. Kalau dipasang sebagai Build Command di Vercel, semua halaman ikut tertahan sampai config lengkap.
 
-OG image: `assets/og-solo.png`, dibuat dari `tools/og-solo.html` dengan `node tools/render-og-solo.mjs`.
+## Member area (marakit.com/kelas)
+
+Satu fungsi server (`api/kelas.mjs`) melayani semua halaman `/kelas` dan memeriksa akses di setiap permintaan. Selama variabel di bawah belum diisi, `/kelas` menampilkan "Kelas belum dibuka".
+
+### Pengaturan
+
+1. Buat project Supabase, lalu jalankan `supabase/kelas.sql` di SQL Editor.
+2. Authentication > SMTP: pakai SMTP sendiri, misalnya Resend. Email bawaan Supabase hanya untuk uji coba.
+3. Authentication > URL Configuration: Site URL `https://marakit.com`.
+4. Authentication > Email Templates: di template **Magic Link** dan **Confirm signup**, pakai link ini:
+   `{{ .SiteURL }}/kelas/konfirmasi?token_hash={{ .TokenHash }}`
+5. Vercel > Settings > Environment Variables, lalu deploy ulang:
+
+| Nama | Isi |
+| --- | --- |
+| `SUPABASE_URL` | URL project |
+| `SUPABASE_SERVICE_ROLE_KEY` | service role key. Rahasia, jangan masuk Git |
+| `SESSION_SECRET` | teks acak minimal 32 karakter, misalnya dari `openssl rand -hex 32` |
+| `ADMIN_EMAILS` | email admin, pisahkan dengan koma |
+| `BUNNY_LIBRARY_ID`, `BUNNY_TOKEN_KEY` | dari Bunny Stream, dengan Embed View Token Authentication aktif |
+
+6. Isi materi: unggah file ke bucket privat `kelas`, lalu isi kolom `video_id`, `file`, dan `prompt` di tabel `modul`.
+
+Admin ada di `/kelas/admin`: tambah pembeli, cabut akses, dan setujui klaim.
+
+### Belum dibuat: webhook Lynk.id
+
+Perlu contoh payload asli dan cara verifikasi dari dashboard Lynk.id dulu. Sampai itu ada, pembeli ditambahkan manual di halaman admin, jadi akses belum aktif otomatis.
+
+### Tes
+
+- `node --test tests/kelas.test.mjs`: akses belum login, bukan pembeli, pembeli, admin, cookie palsu.
+- `tests/rls.sql`: aturan database, dijalankan di Postgres kosong.

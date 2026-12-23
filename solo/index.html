@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Marakit Solo: Bangun bisnis pertamamu, dibantu AI</title>
-  <meta name="description" content="Panduan 7 modul untuk punya satu penawaran, satu halaman jualan, dan sistem konten yang jalan dalam 30 hari. Pre-order Rp149.000.">
+  <meta name="description" content="Panduan 7 modul untuk punya satu penawaran, satu halaman jualan, dan sistem konten yang jalan dalam 30 hari.">
   <link rel="canonical" href="https://marakit.com/solo">
   <meta name="theme-color" content="#3A1F3D">
   <script>document.documentElement.classList.add("js")</script>
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="Marakit">
   <meta property="og:url" content="https://marakit.com/solo">
   <meta property="og:title" content="Marakit Solo: Bangun bisnis pertamamu, dibantu AI">
-  <meta property="og:description" content="Panduan 7 modul untuk punya satu penawaran, satu halaman jualan, dan sistem konten yang jalan dalam 30 hari. Pre-order Rp149.000.">
+  <meta property="og:description" content="Panduan 7 modul untuk punya satu penawaran, satu halaman jualan, dan sistem konten yang jalan dalam 30 hari.">
   <meta property="og:image" content="https://marakit.com/assets/og-solo.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/solo/solo.css">
 </head>
-<body class="solo" data-status="buka">
+<body class="solo">
   <a class="skip-link" href="#main">Langsung ke konten</a>
 
   <header class="solo-top">
@@ -38,6 +38,7 @@
         <img class="brand__mark" src="/assets/brand/logo-mark.webp" alt="" width="36" height="36">
         <span class="brand__text"><img class="brand__word" src="/assets/brand/wordmark-white.webp" alt="Marakit" width="99" height="20"></span>
       </a>
+      <a class="solo-top__login" href="/kelas">Sudah beli? Masuk kelas</a>
     </div>
   </header>
 
@@ -46,11 +47,11 @@
     <section class="solo-hero" id="hero">
       <div class="container solo-hero__grid">
         <div class="solo-hero__copy">
-          <span class="solo-label">Pre-order, belum dirilis</span>
+          <span class="solo-label" data-early>Harga early release sampai <span data-early-date>1 Februari 2027</span></span>
           <h1>Bangun bisnis pertamamu sendirian, dibantu AI</h1>
           <p class="solo-lead">Panduan 7 modul untuk punya satu penawaran, satu halaman jualan, dan sistem konten yang jalan dalam 30 hari.</p>
-          <a class="btn btn--mint" href="#harga" data-preorder data-loc="hero" data-label-open="Ikut pre-order Rp149.000">Ikut pre-order Rp149.000</a>
-          <p class="solo-small">Uang kembali 100% kalau produknya batal dibuat.</p>
+          <a class="btn btn--mint" href="#harga" data-buy data-loc="hero" data-label="Gabung sekarang {harga}">Gabung sekarang Rp99.000</a>
+          <p class="solo-small">Sekali bayar, langsung dapat akses member area.</p>
         </div>
 
         <!-- Ilustrasi 7 langkah. Ganti dengan cuplikan asli workbook kalau sudah ada. -->
@@ -69,29 +70,13 @@
       </div>
     </section>
 
-    <!-- 2. Status pre-order (diisi dari solo/config.js) -->
-    <section class="solo-section solo-section--white" id="status" aria-labelledby="status-title">
+    <!-- 2. Hitung mundur harga (tanggal dan harga dari solo/config.js, hilang setelah batas waktu) -->
+    <section class="solo-section solo-section--white" id="hitung-mundur" aria-labelledby="hm-title" data-early>
       <div class="container container--narrow">
-        <div class="solo-status" role="status">
-          <h2 class="visually-hidden" id="status-title">Status pre-order</h2>
-          <p class="solo-status__reached" data-when="tercapai">Target tercapai, produk sedang dibuat</p>
-          <p class="solo-status__closed" data-when="tutup">Pre-order sudah ditutup.</p>
-          <p class="solo-status__count"><strong><span data-buyers>0</span> dari <span data-target>10</span> pembeli.</strong> <span data-when-not="tutup">Pre-order ditutup <span data-close-text>[tanggal dan jam]</span>.</span></p>
-          <div class="solo-progress" aria-hidden="true"><span data-progress></span></div>
-          <p class="solo-countdown" data-when-not="tutup" aria-live="off">Sisa waktu: <span data-countdown>[tanggal dan jam]</span></p>
-          <p class="solo-status__explain">Kalau sampai 10 pembeli, produknya dibuat dan dikirim paling lambat <span data-ship-text>[tanggal]</span>. Kalau tidak, kamu bisa ambil uangmu kembali.</p>
-
-          <details class="solo-rules">
-            <summary>Aturan pre-order</summary>
-            <p>Uang pre-order tidak dipakai sampai keputusan produksi keluar, supaya refund selalu bisa dibayar.</p>
-            <ul>
-              <li><strong>Target tercapai:</strong> pembeli mendapat kabar dalam 1 hari dan materi dikirim paling lambat 14 hari setelah penutupan.</li>
-              <li><strong>3 sampai 9 pembeli:</strong> pembeli memilih uang kembali 100% atau menunggu tes kedua.</li>
-              <li><strong>Kurang dari 3 pembeli:</strong> semua uang dikembalikan.</li>
-              <li><strong>Terlambat dikirim:</strong> pembeli boleh meminta uang kembali 100%.</li>
-              <li><strong>Waktu refund:</strong> paling lambat 7 hari setelah diminta. Biaya transaksi ditanggung Marakit.</li>
-            </ul>
-          </details>
+        <div class="solo-count">
+          <h2 class="solo-count__text" id="hm-title"><span data-price-early>Rp99.000</span> sampai <span data-early-datetime>1 Februari 2027 pukul 23.59 WIB</span>. Setelah itu <span data-price-normal>Rp149.000</span>.</h2>
+          <p class="solo-count__timer" data-countdown aria-live="off"></p>
+          <p>Isi kelasnya sama. Yang berubah hanya harganya.</p>
         </div>
       </div>
     </section>
@@ -141,9 +126,10 @@
     <section class="solo-section solo-section--white" id="harga">
       <div class="container container--narrow">
         <div class="card solo-price">
-          <h2><span data-price-preorder>Rp149.000</span> selama pre-order</h2>
-          <p>Setelah rilis harganya <span data-price-release>Rp199.000</span>. Sekali bayar, tanpa langganan Marakit. Biaya tools AI berbayar, kalau kamu memakainya, tidak termasuk.</p>
-          <a class="btn btn--deep btn--block" href="#harga" data-preorder data-loc="harga" data-label-open="Ikut pre-order">Ikut pre-order</a>
+          <h2><span data-price-now>Rp99.000</span><span data-early> selama early release</span></h2>
+          <p><span data-early>Mulai <span data-normal-date>2 Februari 2027</span> harganya <span data-price-normal>Rp149.000</span>. </span>Sekali bayar, tanpa langganan Marakit. Biaya tools AI berbayar, kalau kamu memakainya, tidak termasuk.</p>
+          <p><strong>Yang didapat:</strong> 7 modul video, workbook, prompt siap salin, dan akses member area khusus pembeli.</p>
+          <a class="btn btn--deep btn--block" href="#harga" data-buy data-loc="harga" data-label="Gabung sekarang">Gabung sekarang</a>
         </div>
       </div>
     </section>
@@ -152,7 +138,7 @@
     <section class="solo-section solo-section--lilac" id="pembuat">
       <div class="container container--narrow">
         <h2>Dibuat oleh Ridzal, dari proses yang sedang dijalani</h2>
-        <p class="solo-text">Saya digital marketer di Bandung. Marakit saya bangun sendirian dengan bantuan AI, dari produk, halaman jualan, sampai kontennya. Sampai <span data-sales-date>[tanggal]</span>, Marakit sudah menjual <span data-sales-count>[jumlah]</span> produk. Angka ini saya perbarui apa adanya.</p>
+        <p class="solo-text">Saya digital marketer di Bandung. Marakit saya bangun sendirian dengan bantuan AI, dari produk, halaman jualan, sampai kontennya.<span data-sales hidden> Sampai <span data-sales-date></span>, Marakit sudah menjual <span data-sales-count></span> produk. Angka ini saya perbarui apa adanya.</span></p>
       </div>
     </section>
 
@@ -166,12 +152,20 @@
             <p>Tidak. Hasilnya tergantung skill, penawaran, dan usahamu. Yang kamu dapat adalah panduan dan alat kerjanya.</p>
           </details>
           <details name="faq">
-            <summary>Kapan materinya dikirim?</summary>
-            <p>Paling lambat <span data-ship-text>[tanggal]</span>, kalau target 10 pembeli tercapai.</p>
+            <summary>Bagaimana cara masuk kelasnya?</summary>
+            <p>Buka <a href="/kelas">marakit.com/kelas</a>, masukkan email yang dipakai saat membayar, lalu klik link yang kami kirim.</p>
           </details>
           <details name="faq">
-            <summary>Kalau target tidak tercapai?</summary>
-            <p>Kamu dihubungi paling lambat 1 hari setelah penutupan, dan bisa meminta uang kembali 100%.</p>
+            <summary>Kalau saya membayar pakai email lain?</summary>
+            <p>Isi formulir klaim akses dengan nomor pesananmu. Kami periksa paling lambat 1 hari kerja.</p>
+          </details>
+          <details name="faq" data-access hidden>
+            <summary>Berapa lama aksesnya?</summary>
+            <p data-access-text></p>
+          </details>
+          <details name="faq">
+            <summary>Boleh berbagi akun?</summary>
+            <p>Tidak. Satu pembelian untuk satu orang.</p>
           </details>
           <details name="faq">
             <summary>Harus bisa coding?</summary>
@@ -193,8 +187,8 @@
     <section class="solo-hero solo-close" id="penutup">
       <div class="container solo-close__inner">
         <h2>Mulai dari satu penawaran dulu</h2>
-        <a class="btn btn--mint" href="#harga" data-preorder data-loc="penutup" data-label-open="Ikut pre-order Rp149.000">Ikut pre-order Rp149.000</a>
-        <p class="solo-close__alt"><a href="#" data-checklist>Belum siap? Ambil checklist 7 langkah gratis</a></p>
+        <a class="btn btn--mint" href="#harga" data-buy data-loc="penutup" data-label="Gabung sekarang {harga}">Gabung sekarang Rp99.000</a>
+        <p class="solo-close__alt" data-checklist-wrap hidden><a href="#" data-checklist>Belum siap? Ambil checklist 7 langkah gratis</a></p>
       </div>
     </section>
   </main>
@@ -203,7 +197,7 @@
     <div class="container">
       <section class="solo-privacy" aria-labelledby="privasi-title">
         <h2 id="privasi-title">Privasi</h2>
-        <p>Halaman ini mencatat kunjungan, bagian yang dilihat, klik tombol, dan parameter UTM dari link yang kamu buka, untuk mengetahui konten mana yang membawa pengunjung. Pembayaran dan data pembeli diproses oleh Lynk.id. Untuk meminta penghapusan data atau bertanya soal pesanan dan refund, hubungi <a href="#" data-contact-wa>WhatsApp</a> atau <a href="mailto:hello@marakit.com" data-contact-email>hello@marakit.com</a>.</p>
+        <p>Halaman ini mencatat kunjungan, bagian yang dilihat, klik tombol, dan parameter UTM, untuk mengetahui konten mana yang membawa pengunjung. Pembayaran diproses oleh Lynk.id. Untuk member area, kami menyimpan email, nomor pesanan, dan progres belajarmu, supaya kamu bisa masuk kelas dan melanjutkan modul. Untuk bertanya atau meminta penghapusan data, hubungi <a href="#" data-contact-wa>WhatsApp</a> atau <a href="mailto:hello@marakit.com" data-contact-email>hello@marakit.com</a>.</p>
       </section>
       <p class="footer__legal">&copy; 2026 Marakit. Semua hak dilindungi.</p>
     </div>
@@ -211,7 +205,7 @@
 
   <!-- Tombol melayang di HP: muncul setelah hero, hilang di bagian harga dan penutup -->
   <div class="solo-float" aria-hidden="true">
-    <a class="btn btn--deep btn--block" href="#harga" data-preorder data-loc="melayang" data-label-open="Ikut pre-order Rp149.000" tabindex="-1">Ikut pre-order Rp149.000</a>
+    <a class="btn btn--deep btn--block" href="#harga" data-buy data-loc="melayang" data-label="Gabung sekarang {harga}" tabindex="-1">Gabung sekarang Rp99.000</a>
   </div>
 
   <script src="/solo/config.js"></script>
