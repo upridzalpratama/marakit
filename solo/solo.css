@@ -97,3 +97,4 @@
 .solo-float { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: var(--white); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .3s var(--ease); }
 .solo-float.is-visible { transform: none; }
 @media (min-width: 768px) { .solo-float { display: none; } }
+@media (max-width: 400px) { .solo-top .brand__logo { height: 20px; } }

@@ -14,6 +14,7 @@ export function halaman(judul, isi, sesi, admin = false) {
   <meta name="robots" content="noindex, nofollow">
   <title>${h(judul)} | Kelas Marakit Solo</title>
   <meta name="theme-color" content="#3A1F3D">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,8 +26,7 @@ export function halaman(judul, isi, sesi, admin = false) {
   <header class="kelas-top">
     <div class="container kelas-top__inner">
       <a class="brand brand--light" href="/kelas" aria-label="Kelas Marakit Solo">
-        <img class="brand__mark" src="/assets/brand/logo-mark.webp" alt="" width="36" height="36">
-        <span class="brand__text"><img class="brand__word" src="/assets/brand/wordmark-white.webp" alt="Marakit" width="99" height="20"></span>
+        <img class="brand__logo" src="/assets/brand/logo-white.svg" alt="Marakit" width="154" height="26">
       </a>
       ${sesi ? `<div class="kelas-top__aksi">${admin ? '<a href="/kelas/admin">Admin</a>' : ""}<form method="post" action="/kelas/keluar"><button>Keluar</button></form></div>` : ""}
     </div>
